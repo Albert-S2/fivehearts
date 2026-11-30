@@ -318,7 +318,7 @@ export default function NewGameBoard() {
   const phaseLabel = {
     ready: levelRules.isFinal
       ? "Final level: match colors to earn 100 points each."
-      : `Level ${level}: find ${levelRules.matchCount} matches for ${scorePerCorrect} point${scorePerCorrect === 1 ? "" : "s"} each.`,
+      : `Level ${level}: find ${levelRules.matchCount} ${levelRules.matchCount === 1 ? "match" : "matches"} for ${scorePerCorrect} point${scorePerCorrect === 1 ? "" : "s"} each.`,
     revealing: "Watch the center triangles in order.",
     returning: "The center is resetting.",
     revealingNeighbors: "The neighboring triangles are revealing together.",
@@ -329,12 +329,12 @@ export default function NewGameBoard() {
   }[phase];
 
   return (
-    <div className="flex w-full flex-col items-center gap-5">
+    <div className="grid h-full min-h-0 w-full grid-cols-1 grid-rows-[auto_minmax(0,1fr)_auto] items-stretch gap-2 md:grid-cols-[11rem_minmax(0,1fr)_11rem] md:grid-rows-1 md:gap-5 lg:grid-cols-[14rem_minmax(0,1fr)_14rem]">
       <div
         aria-label="Game status"
-        className="grid w-full max-w-[44rem] grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5"
+        className="grid w-full grid-cols-3 gap-2 md:flex md:flex-col md:gap-3"
       >
-        <div className="rounded-xl border border-slate-700/70 bg-slate-900/70 px-3 py-2 text-center">
+        <div className="rounded-xl border border-slate-700/70 bg-slate-900/70 px-2 py-2 text-center md:px-3">
           <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-slate-500">
             Level
           </p>
@@ -342,7 +342,7 @@ export default function NewGameBoard() {
             {levelRules.isFinal ? `Final ${FINAL_LEVEL}` : level}
           </p>
         </div>
-        <div className="rounded-xl border border-slate-700/70 bg-slate-900/70 px-3 py-2 text-center">
+        <div className="rounded-xl border border-slate-700/70 bg-slate-900/70 px-2 py-2 text-center md:px-3">
           <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-slate-500">
             {levelRules.isFinal ? "Board" : "Round"}
           </p>
@@ -350,7 +350,7 @@ export default function NewGameBoard() {
             {levelRules.isFinal ? round : `${round}/5`}
           </p>
         </div>
-        <div className="rounded-xl border border-slate-700/70 bg-slate-900/70 px-3 py-2 text-center">
+        <div className="rounded-xl border border-slate-700/70 bg-slate-900/70 px-2 py-2 text-center md:px-3">
           <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-slate-500">
             Matches
           </p>
@@ -358,7 +358,7 @@ export default function NewGameBoard() {
             {levelRules.isFinal ? "?" : levelRules.matchCount}
           </p>
         </div>
-        <div className="rounded-xl border border-slate-700/70 bg-slate-900/70 px-3 py-2 text-center">
+        <div className="rounded-xl border border-slate-700/70 bg-slate-900/70 px-2 py-2 text-center md:px-3">
           <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-slate-500">
             Score
           </p>
@@ -366,7 +366,7 @@ export default function NewGameBoard() {
         </div>
         <div
           aria-label={`${hearts} of 5 hearts remaining`}
-          className="rounded-xl border border-slate-700/70 bg-slate-900/70 px-3 py-2 text-center"
+          className="rounded-xl border border-slate-700/70 bg-slate-900/70 px-2 py-2 text-center md:px-3"
         >
           <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-slate-500">
             Hearts
@@ -381,23 +381,24 @@ export default function NewGameBoard() {
         </div>
       </div>
 
-      <svg
-        aria-labelledby="hex-board-title hex-board-description"
-        className="hex-board h-auto w-full max-w-[28rem] md:max-w-[34rem] lg:max-w-[44rem]"
-        focusable="false"
-        onMouseDown={(event) => event.preventDefault()}
-        role="group"
-        viewBox="0 0 440 380"
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        <title id="hex-board-title">The Hexagon color matching game</title>
-        <desc id="hex-board-description">
-          Memorize the six center colors as they move in a wave. Then select
-          matching colors from the six surrounding triangles that touch the
-          center. Correct matches earn points based on the level, and incorrect
-          picks lose a heart.
-        </desc>
-        <defs>
+      <div className="flex min-h-0 w-full items-center justify-center">
+        <svg
+          aria-labelledby="hex-board-title hex-board-description"
+          className="hex-board h-auto max-h-[42vh] w-full max-w-[28rem] md:max-h-[min(76vh,44rem)] md:max-w-[34rem] lg:max-w-[44rem]"
+          focusable="false"
+          onMouseDown={(event) => event.preventDefault()}
+          role="group"
+          viewBox="0 0 440 380"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <title id="hex-board-title">The Hexagon color matching game</title>
+          <desc id="hex-board-description">
+            Memorize the six center colors as they move in a wave. Then select
+            matching colors from the six surrounding triangles that touch the
+            center. Correct matches earn points based on the level, and incorrect
+            picks lose a heart.
+          </desc>
+          <defs>
           <linearGradient id="silver-metal" x1="0%" x2="100%" y1="0%" y2="100%">
             <stop offset="0%" stopColor="#cbd2da" />
             <stop offset="18%" stopColor="#afb8c2" />
@@ -448,7 +449,7 @@ export default function NewGameBoard() {
             <stop offset="62%" stopColor="#9333ea" />
             <stop offset="100%" stopColor="#581c87" />
           </linearGradient>
-        </defs>
+          </defs>
         {HEX_CENTERS.map(({ x, y }, hexIndex) => {
           const vertices = getHexVertices(x, y);
           const outerNeighbor =
@@ -588,52 +589,56 @@ export default function NewGameBoard() {
               />
             </g>
           );
-        })}
-      </svg>
+          })}
+        </svg>
+      </div>
 
-      <p
-        aria-live="polite"
-        className="min-h-6 text-center text-sm font-semibold text-slate-300"
-      >
-        {phaseLabel}
-      </p>
-      {mistakeMessage && (
-        <p
-          className="rounded-xl border border-rose-400/40 bg-rose-400/10 px-4 py-2 text-center text-sm font-semibold text-rose-200"
-          role="alert"
-        >
-          {mistakeMessage}
-        </p>
-      )}
-
-      <div className="flex min-h-14 flex-col items-center justify-center gap-3">
-        {phase === "ready" && (
-          <button
-            className="arcade-launch-button min-w-44 rounded-xl px-8 py-4 text-sm font-black"
-            onClick={startRound}
-            type="button"
+      <div className="flex min-h-0 w-full flex-row items-center justify-between gap-3 rounded-xl border border-slate-700/70 bg-slate-900/50 p-3 md:flex-col md:items-stretch md:justify-between">
+        <div className="text-left md:pt-1 md:text-center">
+          <p
+            aria-live="polite"
+            className="min-h-5 text-xs font-semibold text-slate-300 sm:text-sm"
           >
-            Start
-          </button>
-        )}
-        {phase === "roundComplete" && (
-          <button
-            className="arcade-launch-button min-w-44 rounded-xl px-8 py-4 text-sm font-black"
-            onClick={startNextRound}
-            type="button"
-          >
-            {round === 5 ? "Start next level" : "Next round"}
-          </button>
-        )}
-        {phase === "gameOver" && (
-          <button
-            className="arcade-launch-button min-w-44 rounded-xl px-8 py-4 text-sm font-black"
-            onClick={restartGame}
-            type="button"
-          >
-            Play again
-          </button>
-        )}
+            {phaseLabel}
+          </p>
+          {mistakeMessage && (
+            <p
+              className="mt-2 rounded-xl border border-rose-400/40 bg-rose-400/10 px-3 py-2 text-xs font-semibold text-rose-200 sm:text-sm"
+              role="alert"
+            >
+              {mistakeMessage}
+            </p>
+          )}
+        </div>
+        <div className="flex min-h-11 shrink-0 items-center justify-end md:w-full">
+          {phase === "ready" && (
+            <button
+              className="arcade-launch-button min-w-32 rounded-xl px-5 py-3 text-sm font-black md:w-full"
+              onClick={startRound}
+              type="button"
+            >
+              Start
+            </button>
+          )}
+          {phase === "roundComplete" && (
+            <button
+              className="arcade-launch-button min-w-32 rounded-xl px-5 py-3 text-sm font-black md:w-full"
+              onClick={startNextRound}
+              type="button"
+            >
+              {round === 5 ? "Start next level" : "Next round"}
+            </button>
+          )}
+          {phase === "gameOver" && (
+            <button
+              className="arcade-launch-button min-w-32 rounded-xl px-5 py-3 text-sm font-black md:w-full"
+              onClick={restartGame}
+              type="button"
+            >
+              Play again
+            </button>
+          )}
+        </div>
       </div>
     </div>
   );
