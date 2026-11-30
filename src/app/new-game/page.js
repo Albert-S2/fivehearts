@@ -65,7 +65,7 @@ export default function NewGamePage() {
           <div className="mt-8 text-center">
             <Link
               className="arcade-launch-button rounded-xl px-8 py-4 text-sm font-black"
-              href="/new-game/play"
+              href="/new-game/rules"
             >
               Start game
               <span aria-hidden="true" className="ml-2">→</span>
