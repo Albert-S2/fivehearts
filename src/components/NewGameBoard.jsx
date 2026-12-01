@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import { useRef, useState } from "react";
 
 const HEX_RADIUS = 64;
 const HEX_CENTERS = [
@@ -14,7 +15,6 @@ const HEX_CENTERS = [
 ];
 const TRIANGLE_COUNT = 6;
 const TURN_HALF_DURATION = 300;
-const MISTAKE_ALERT_DURATION = 1500;
 const INITIAL_LEVELS = 5;
 const LEVELS_PER_COLOR_SET = TRIANGLE_COUNT - 2;
 const LAST_COLOR_COUNT = 6;
@@ -154,16 +154,6 @@ export default function NewGameBoard() {
   const [round, setRound] = useState(1);
   const [mistakeMessage, setMistakeMessage] = useState("");
   const isPlaying = useRef(false);
-  const retryTimer = useRef(null);
-
-  useEffect(
-    () => () => {
-      if (retryTimer.current !== null) {
-        window.clearTimeout(retryTimer.current);
-      }
-    },
-    [],
-  );
 
   async function runRound(nextRoundData) {
     if (isPlaying.current) return;
@@ -225,6 +215,16 @@ export default function NewGameBoard() {
     void runRound(createRound(level));
   }
 
+  function retryRound() {
+    if (phase !== "mistake") return;
+    void runRound(createRound(level));
+  }
+
+  function continueAfterCorrect() {
+    if (phase !== "correctFeedback") return;
+    setPhase("matching");
+  }
+
   function chooseNeighbor(neighborIndex) {
     if (phase !== "matching") return;
 
@@ -244,12 +244,9 @@ export default function NewGameBoard() {
       ).length;
 
       if (matchesFound === roundData.matchCount) {
-        if (levelRules.isFinal) {
-          setRound((current) => current + 1);
-          void runRound(createRound(level));
-        } else {
-          setPhase("roundComplete");
-        }
+        setPhase(!levelRules.isFinal && round === 5 ? "levelComplete" : "roundComplete");
+      } else {
+        setPhase("correctFeedback");
       }
       return;
     }
@@ -263,14 +260,8 @@ export default function NewGameBoard() {
       return;
     }
 
-    setMistakeMessage(
-      `Incorrect match. You lost one heart. This round will restart with a new pattern.`,
-    );
+    setMistakeMessage("Incorrect match. You lost one heart.");
     setPhase("mistake");
-    retryTimer.current = window.setTimeout(() => {
-      retryTimer.current = null;
-      void runRound(createRound(level));
-    }, MISTAKE_ALERT_DURATION);
   }
 
   function handleNeighborKeyDown(event, neighborIndex) {
@@ -288,29 +279,46 @@ export default function NewGameBoard() {
   }
 
   function startNextRound() {
+    if (phase !== "roundComplete") return;
+
     resetBoard();
-    if (round === 5) {
-      setLevel((current) => current + 1);
-      setRound(1);
-    } else {
-      setRound((current) => current + 1);
+    let nextLevel = level;
+    let nextRound = round + 1;
+
+    if (!levelRules.isFinal && round === 5) {
+      nextLevel += 1;
+      nextRound = 1;
     }
-    setPhase("ready");
+    setLevel(nextLevel);
+    setRound(nextRound);
+    void runRound(createRound(nextLevel));
+  }
+
+  function startNextLevel() {
+    if (phase !== "levelComplete") return;
+
+    resetBoard();
+    setLevel((current) => current + 1);
+    setRound(1);
+    void runRound(createRound(level + 1));
   }
 
   function restartGame() {
-    if (retryTimer.current !== null) {
-      window.clearTimeout(retryTimer.current);
-      retryTimer.current = null;
-    }
-    isPlaying.current = false;
     resetBoard();
     setLevel(1);
     setRound(1);
     setScore(0);
     setHearts(5);
     setMistakeMessage("");
-    setPhase("ready");
+    void runRound(createRound(1));
+  }
+
+  function handleDialogAction() {
+    if (phase === "correctFeedback") continueAfterCorrect();
+    else if (phase === "mistake") retryRound();
+    else if (phase === "roundComplete") startNextRound();
+    else if (phase === "levelComplete") startNextLevel();
+    else if (phase === "gameOver") restartGame();
   }
 
   const levelRules = getLevelRules(level);
@@ -323,10 +331,50 @@ export default function NewGameBoard() {
     returning: "The center is resetting.",
     revealingNeighbors: "The neighboring triangles are revealing together.",
     matching: "Select only the neighbors that match.",
-    mistake: "Mistake! Replaying this round shortly.",
+    correctFeedback: "Correct match! Continue to find the remaining matches.",
+    mistake: "Mistake! Choose retry when you are ready.",
     roundComplete: `Level ${level}, round ${round} complete!`,
+    levelComplete: `Level ${level} complete!`,
     gameOver: "No hearts remaining. Game over.",
   }[phase];
+  const nextLevel = level + 1;
+  const nextLevelRules = getLevelRules(nextLevel);
+  const nextLevelObjective = nextLevelRules.isFinal
+    ? `Final level: memorize all six center colors, then find every matching neighbor. The number of matches changes each board. Earn 100 points per match; a wrong pick costs one heart.`
+    : `Level ${nextLevel}: memorize ${nextLevelRules.colorCount} center colors, then find all ${nextLevelRules.matchCount} matching neighbors. Earn ${nextLevel} point${nextLevel === 1 ? "" : "s"} per match; a wrong pick costs one heart.`;
+  const dialog = {
+    correctFeedback: {
+      eyebrow: "Correct match",
+      title: "Nice match!",
+      message: `You earned ${scorePerCorrect} point${scorePerCorrect === 1 ? "" : "s"}. Continue matching the neighbors.`,
+      action: "Continue",
+    },
+    mistake: {
+      eyebrow: "Heart lost",
+      title: "Incorrect pick",
+      message: mistakeMessage,
+      action: "Retry round",
+    },
+    roundComplete: {
+      eyebrow: levelRules.isFinal ? "Board clear" : "Round clear",
+      title: levelRules.isFinal ? "Board complete!" : "Round complete!",
+      message: `You found all ${roundData.matchCount} matching neighbors.`,
+      action: levelRules.isFinal ? "Next board" : "Next round",
+    },
+    levelComplete: {
+      eyebrow: "Level up",
+      title: `Level ${nextLevel} unlocked!`,
+      message: nextLevelObjective,
+      action: `Start Level ${nextLevel}`,
+    },
+    gameOver: {
+      eyebrow: "Game over",
+      title: "Out of hearts",
+      message: mistakeMessage,
+      action: "Play again",
+    },
+  }[phase];
+  const isFailureDialog = phase === "mistake" || phase === "gameOver";
 
   return (
     <div className="grid h-full min-h-0 w-full grid-cols-1 grid-rows-[auto_minmax(0,1fr)_auto] items-stretch gap-2 md:grid-cols-[11rem_minmax(0,1fr)_11rem] md:grid-rows-1 md:gap-5 lg:grid-cols-[14rem_minmax(0,1fr)_14rem]">
@@ -334,46 +382,55 @@ export default function NewGameBoard() {
         aria-label="Game status"
         className="grid w-full grid-cols-3 gap-2 md:flex md:flex-col md:gap-3"
       >
-        <div className="rounded-xl border border-slate-700/70 bg-slate-900/70 px-2 py-2 text-center md:px-3">
-          <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-slate-500">
+        <div className="flex items-center justify-between gap-1 rounded-xl border border-slate-800 bg-slate-900/80 px-2 py-2 sm:px-4 sm:py-3">
+          <p className="text-[10px] font-bold uppercase tracking-wider text-slate-300 sm:text-xs">
             Level
           </p>
-          <p className="text-lg font-black text-white">
+          <p className="text-lg font-black text-white sm:text-xl">
             {levelRules.isFinal ? `Final ${FINAL_LEVEL}` : level}
           </p>
         </div>
-        <div className="rounded-xl border border-slate-700/70 bg-slate-900/70 px-2 py-2 text-center md:px-3">
-          <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-slate-500">
+        <div className="flex items-center justify-between gap-1 rounded-xl border border-slate-800 bg-slate-900/80 px-2 py-2 sm:px-4 sm:py-3">
+          <p className="text-[10px] font-bold uppercase tracking-wider text-slate-300 sm:text-xs">
             {levelRules.isFinal ? "Board" : "Round"}
           </p>
-          <p className="text-lg font-black text-white">
+          <p className="text-lg font-black text-white sm:text-xl">
             {levelRules.isFinal ? round : `${round}/5`}
           </p>
         </div>
-        <div className="rounded-xl border border-slate-700/70 bg-slate-900/70 px-2 py-2 text-center md:px-3">
-          <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-slate-500">
+        <div className="flex items-center justify-between gap-1 rounded-xl border border-slate-800 bg-slate-900/80 px-2 py-2 sm:px-4 sm:py-3">
+          <p className="text-[10px] font-bold uppercase tracking-wider text-slate-300 sm:text-xs">
             Matches
           </p>
-          <p className="text-lg font-black text-white">
+          <p className="text-lg font-black text-white sm:text-xl">
             {levelRules.isFinal ? "?" : levelRules.matchCount}
           </p>
         </div>
-        <div className="rounded-xl border border-slate-700/70 bg-slate-900/70 px-2 py-2 text-center md:px-3">
-          <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-slate-500">
+        <div className="flex items-center justify-between gap-1 rounded-xl border border-slate-800 bg-slate-900/80 px-2 py-2 sm:px-4 sm:py-3">
+          <p className="text-[10px] font-bold uppercase tracking-wider text-slate-300 sm:text-xs">
             Score
           </p>
-          <p className="text-lg font-black text-cyan-300">{score}</p>
+          <p className="text-lg font-black text-cyan-300 drop-shadow-[0_0_8px_rgba(34,211,238,0.55)] sm:text-xl">
+            {score}
+          </p>
         </div>
         <div
           aria-label={`${hearts} of 5 hearts remaining`}
-          className="rounded-xl border border-slate-700/70 bg-slate-900/70 px-2 py-2 text-center md:px-3"
+          className="flex items-center justify-between gap-1 rounded-xl border border-slate-800 bg-slate-900/80 px-2 py-2 sm:px-4 sm:py-3"
         >
-          <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-slate-500">
+          <p className="text-[10px] font-bold uppercase tracking-wider text-slate-300 sm:text-xs">
             Hearts
           </p>
-          <p aria-hidden="true" className="text-lg font-black tracking-[0.15em]">
+          <p aria-hidden="true" className="flex items-center text-base font-black leading-none sm:text-lg">
             {Array.from({ length: 5 }, (_, index) => (
-              <span className={index < hearts ? "text-rose-400" : "text-slate-700"} key={index}>
+              <span
+                className={
+                  index < hearts
+                    ? "text-rose-400 drop-shadow-[0_0_6px_rgba(251,113,133,0.65)]"
+                    : "text-slate-700"
+                }
+                key={index}
+              >
                 ♥
               </span>
             ))}
@@ -381,7 +438,7 @@ export default function NewGameBoard() {
         </div>
       </div>
 
-      <div className="flex min-h-0 w-full items-center justify-center">
+      <div className="hex-board-spotlight flex min-h-0 w-full items-center justify-center">
         <svg
           aria-labelledby="hex-board-title hex-board-description"
           className="hex-board h-auto max-h-[42vh] w-full max-w-[28rem] md:max-h-[min(76vh,44rem)] md:max-w-[34rem] lg:max-w-[44rem]"
@@ -593,53 +650,102 @@ export default function NewGameBoard() {
         </svg>
       </div>
 
-      <div className="flex min-h-0 w-full flex-row items-center justify-between gap-3 rounded-xl border border-slate-700/70 bg-slate-900/50 p-3 md:flex-col md:items-stretch md:justify-between">
-        <div className="text-left md:pt-1 md:text-center">
+      <div className="flex min-h-0 w-full flex-col gap-2 md:justify-between">
+        <section className="rounded-xl border border-cyan-400/40 bg-slate-950/80 p-3 shadow-[0_0_20px_rgba(34,211,238,0.08)]">
+          <span className="inline-flex rounded-full border border-cyan-300/50 bg-cyan-400/15 px-2.5 py-1 text-[10px] font-black uppercase tracking-[0.16em] text-cyan-200">
+            Round objective
+          </span>
           <p
             aria-live="polite"
-            className="min-h-5 text-xs font-semibold text-slate-300 sm:text-sm"
+            className="mt-2 text-base font-semibold leading-snug text-white"
           >
             {phaseLabel}
           </p>
-          {mistakeMessage && (
-            <p
-              className="mt-2 rounded-xl border border-rose-400/40 bg-rose-400/10 px-3 py-2 text-xs font-semibold text-rose-200 sm:text-sm"
-              role="alert"
-            >
-              {mistakeMessage}
+        </section>
+        <section
+          aria-label="Quick rules"
+          className="rounded-xl border border-slate-700/70 bg-slate-900/70 px-3 py-2"
+        >
+          <p className="text-[10px] font-black uppercase tracking-[0.16em] text-slate-300">
+            Quick rules / legend
+          </p>
+          <div className="mt-1 grid grid-cols-2 gap-2 text-xs font-semibold leading-snug text-slate-200 md:grid-cols-1">
+            <p>
+              <span className="text-cyan-300">+{scorePerCorrect} points</span>
+              {" "}per correct match
             </p>
-          )}
-        </div>
-        <div className="flex min-h-11 shrink-0 items-center justify-end md:w-full">
+            <p>
+              <span className="text-rose-300">-1 heart</span>
+              {" "}for an incorrect pick
+            </p>
+          </div>
+        </section>
+        <div className="flex min-h-20 shrink-0 items-center justify-end md:w-full">
           {phase === "ready" && (
             <button
-              className="arcade-launch-button min-w-32 rounded-xl px-5 py-3 text-sm font-black md:w-full"
+              className="arcade-launch-button hex-start-button min-w-32 rounded-xl border-b-4 border-indigo-950 px-5 py-3 text-base font-black uppercase tracking-widest shadow-lg shadow-cyan-500/25 active:translate-y-1 active:border-b-0 md:w-full"
               onClick={startRound}
               type="button"
             >
+              <span aria-hidden="true" className="mr-2 text-sm">▶</span>
               Start
-            </button>
-          )}
-          {phase === "roundComplete" && (
-            <button
-              className="arcade-launch-button min-w-32 rounded-xl px-5 py-3 text-sm font-black md:w-full"
-              onClick={startNextRound}
-              type="button"
-            >
-              {round === 5 ? "Start next level" : "Next round"}
-            </button>
-          )}
-          {phase === "gameOver" && (
-            <button
-              className="arcade-launch-button min-w-32 rounded-xl px-5 py-3 text-sm font-black md:w-full"
-              onClick={restartGame}
-              type="button"
-            >
-              Play again
             </button>
           )}
         </div>
       </div>
+
+      {dialog && (
+        <div className="fixed inset-0 z-[70] grid place-items-center bg-slate-950/80 p-4 backdrop-blur-md">
+          <section
+            aria-labelledby="hexagon-feedback-title"
+            aria-modal="true"
+            className={`max-h-[calc(100dvh-2rem)] w-full max-w-md overflow-y-auto rounded-3xl border-2 bg-slate-950 p-5 text-center shadow-2xl sm:p-7 ${
+              isFailureDialog
+                ? "border-rose-400/60 shadow-rose-950/40"
+                : "border-cyan-400/60 shadow-cyan-950/40"
+            }`}
+            role="dialog"
+          >
+            <p
+              className={`text-xs font-black uppercase tracking-[0.22em] ${
+                isFailureDialog ? "text-rose-300" : "text-cyan-300"
+              }`}
+            >
+              {dialog.eyebrow}
+            </p>
+            <h2
+              className="mt-2 text-3xl font-black tracking-tight text-white sm:text-4xl"
+              id="hexagon-feedback-title"
+            >
+              {dialog.title}
+            </h2>
+            <p
+              className={`mt-4 text-sm leading-6 sm:text-base ${
+                isFailureDialog ? "text-rose-100" : "text-slate-200"
+              }`}
+              role={isFailureDialog ? "alert" : undefined}
+            >
+              {dialog.message}
+            </p>
+            <div className="mt-6 grid gap-3">
+              <button
+                autoFocus
+                className="arcade-launch-button hex-start-button w-full rounded-xl border-b-4 border-indigo-950 px-5 py-3 text-base font-black uppercase tracking-widest shadow-lg shadow-cyan-500/25 active:border-b-0 active:translate-y-1"
+                onClick={handleDialogAction}
+                type="button"
+              >
+                {dialog.action}
+              </button>
+              <Link
+                className="rounded-xl border border-slate-700 bg-slate-900/90 px-5 py-3 text-sm font-bold text-slate-200 transition-colors hover:border-cyan-400 hover:text-white"
+                href="/new-game/rules"
+              >
+                Back to rules
+              </Link>
+            </div>
+          </section>
+        </div>
+      )}
     </div>
   );
 }
