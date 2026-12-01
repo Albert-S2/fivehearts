@@ -24,12 +24,12 @@ export default function NewGamePlayPage() {
       <div className="relative z-10 mx-auto flex min-h-0 w-full max-w-7xl flex-1 flex-col">
         <header className="flex shrink-0 items-center justify-between border-b border-white/10 pb-2">
           <Link
-            className="text-sm font-semibold text-slate-400 transition-colors hover:text-cyan-300"
+            className="rounded-full border border-slate-700 bg-slate-900/90 px-4 py-2 text-sm font-semibold text-slate-200 transition-all hover:border-cyan-400 hover:text-white"
             href="/new-game/rules"
           >
             ← Back to rules
           </Link>
-          <span className="rounded-full border border-cyan-400/20 bg-cyan-400/5 px-3 py-1 text-xs font-bold uppercase tracking-[0.18em] text-cyan-300">
+          <span className="rounded-full border border-cyan-300/70 bg-cyan-400/10 px-3 py-1 text-xs font-black uppercase tracking-[0.22em] text-cyan-200 shadow-[0_0_16px_rgba(34,211,238,0.2)]">
             The Hexagon
           </span>
         </header>
