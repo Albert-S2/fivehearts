@@ -1,9 +1,10 @@
 import Link from "next/link";
+import Image from "next/image";
 import { createPageMetadata } from "../../lib/seo";
 
 export const metadata = createPageMetadata({
   path: "/game",
-  title: "Choose a Free Party Trivia Game Mode | Five Hearts",
+  title: "Choose a Free Party Trivia Game Mode | Five Hearts Games",
   description:
     "Choose Solo, Duel, or Battle for a free multiplayer trivia game. Gather friends around one screen and compete to protect five hearts.",
 });
@@ -43,7 +44,14 @@ export default function GamePage() {
           <Link className="inline-flex items-center gap-2 rounded-full border border-slate-800 bg-slate-900/60 px-3.5 py-1.5 text-xs font-semibold text-slate-400 shadow-sm transition-all duration-200 hover:text-cyan-400" href="/">
             ← Back to game room
           </Link>
-          <span className="rounded-full border border-cyan-400/20 bg-cyan-400/5 px-3 py-1 text-xs font-bold uppercase tracking-[0.2em] text-cyan-300">
+          <span className="inline-flex items-center gap-2 rounded-full border border-cyan-400/20 bg-cyan-400/5 px-3 py-1 text-xs font-bold uppercase tracking-[0.2em] text-cyan-300">
+            <Image
+              alt=""
+              className="h-6 w-6 rounded-md"
+              height={24}
+              src="/images/five-hearts-games-icon.svg"
+              width={24}
+            />
             Five Hearts Quiz
           </span>
         </header>

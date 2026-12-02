@@ -6,17 +6,17 @@ export const metadata = createPageMetadata({
   path: "/about",
   title: "About Five Hearts Games",
   description:
-    "Learn about Five Hearts, a browser-based trivia game for solo play, one-on-one duels, and round-based team battles.",
+    "Learn about Five Hearts Games, a collection of browser games including Five Hearts Quiz and The Hexagon.",
 });
 
 export default function AboutPage() {
   return (
     <PublisherPageLayout
-      intro="Five Hearts is a browser-based trivia game built for a quick solo challenge or a shared-screen match with friends."
-      title="About Five Hearts"
+      intro="Five Hearts Games is a collection of browser-based games, including Five Hearts Quiz trivia and The Hexagon color-matching memory game."
+      title="About Five Hearts Games"
     >
       <section>
-        <h2 className="text-xl font-black text-white sm:text-2xl">A trivia game about knowledge and survival</h2>
+        <h2 className="text-xl font-black text-white sm:text-2xl">Five Hearts Quiz: knowledge and survival</h2>
         <p className="mt-3">
           Every player or team begins with five hearts. Correct answers add points, while incorrect answers and timeouts cost a heart. Players must balance taking risks with keeping enough hearts to stay in the game.
         </p>
@@ -30,9 +30,16 @@ export default function AboutPage() {
         </ul>
       </section>
       <section>
-        <h2 className="text-xl font-black text-white sm:text-2xl">Questions across a range of subjects</h2>
+        <h2 className="text-xl font-black text-white sm:text-2xl">Quiz questions across a range of subjects</h2>
         <p className="mt-3">
-          Five Hearts features trivia across subjects such as science, geography, history, nature, and space. Questions include an answer explanation so players can learn a fact while they play.
+          Five Hearts Quiz features trivia across subjects such as science, geography, history, nature, and space. Questions include an answer explanation so players can learn a fact while they play.
+        </p>
+      </section>
+      <section>
+        <h2 className="text-xl font-black text-white sm:text-2xl">The Hexagon: color and memory</h2>
+        <p className="mt-3">
+          The Hexagon is a solo game where players memorize colors, find matching neighbors, and build a score as the rules change between levels.{" "}
+          <Link className="font-bold text-cyan-200 underline underline-offset-4" href="/new-game/rules">Learn how to play The Hexagon</Link>.
         </p>
       </section>
       <p>

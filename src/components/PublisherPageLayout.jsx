@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 
 const INFORMATION_LINKS = [
   { href: "/privacy-policy", label: "Privacy Policy" },
@@ -14,8 +15,14 @@ export default function PublisherPageLayout({ title, intro, children }) {
       <div className="relative z-10 mx-auto w-full max-w-4xl">
         <header className="flex items-center justify-between gap-4 border-b border-white/10 pb-4">
           <Link className="inline-flex items-center gap-2 text-sm font-black text-white transition-colors hover:text-cyan-200" href="/">
-            <span aria-hidden="true" className="grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-cyan-300 to-violet-500 text-lg font-black text-[#090A0F]">5</span>
-            Five Hearts Quiz
+            <Image
+              alt=""
+              className="h-9 w-9 shrink-0 rounded-xl"
+              height={36}
+              src="/images/five-hearts-games-icon.svg"
+              width={36}
+            />
+            Five Hearts Games
           </Link>
           <Link className="shrink-0 text-xs font-bold text-slate-400 transition-colors hover:text-cyan-200 sm:text-sm" href="/">
             Back to home

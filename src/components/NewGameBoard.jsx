@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import SoloGameOverModal from "./SoloGameOverModal";
 
 const HEX_RADIUS = 64;
 const HEX_CENTERS = [
@@ -15,6 +16,7 @@ const HEX_CENTERS = [
 ];
 const TRIANGLE_COUNT = 6;
 const TURN_HALF_DURATION = 300;
+const FEEDBACK_DELAY = 1000;
 const INITIAL_LEVELS = 5;
 const LEVELS_PER_COLOR_SET = TRIANGLE_COUNT - 2;
 const LAST_COLOR_COUNT = 6;
@@ -140,7 +142,7 @@ function wait(duration) {
   return new Promise((resolve) => setTimeout(resolve, duration));
 }
 
-export default function NewGameBoard() {
+export default function NewGameBoard({ onLeaveGame }) {
   const [roundData, setRoundData] = useState(emptyRound);
   const [coloredCenter, setColoredCenter] = useState(
     () => Array(TRIANGLE_COUNT).fill(false),
@@ -154,6 +156,25 @@ export default function NewGameBoard() {
   const [round, setRound] = useState(1);
   const [mistakeMessage, setMistakeMessage] = useState("");
   const isPlaying = useRef(false);
+
+  useEffect(() => {
+    let nextPhase;
+
+    if (phase === "completionFeedback") {
+      const levelRules = getLevelRules(level);
+      nextPhase = !levelRules.isFinal && round === 5 ? "levelComplete" : "roundComplete";
+    } else if (phase === "mistakeFeedback") {
+      nextPhase = "mistake";
+    } else if (phase === "gameOverFeedback") {
+      nextPhase = "gameOver";
+    } else {
+      return undefined;
+    }
+
+    const timeoutId = setTimeout(() => setPhase(nextPhase), FEEDBACK_DELAY);
+
+    return () => clearTimeout(timeoutId);
+  }, [level, phase, round]);
 
   async function runRound(nextRoundData) {
     if (isPlaying.current) return;
@@ -220,11 +241,6 @@ export default function NewGameBoard() {
     void runRound(createRound(level));
   }
 
-  function continueAfterCorrect() {
-    if (phase !== "correctFeedback") return;
-    setPhase("matching");
-  }
-
   function chooseNeighbor(neighborIndex) {
     if (phase !== "matching") return;
 
@@ -244,9 +260,7 @@ export default function NewGameBoard() {
       ).length;
 
       if (matchesFound === roundData.matchCount) {
-        setPhase(!levelRules.isFinal && round === 5 ? "levelComplete" : "roundComplete");
-      } else {
-        setPhase("correctFeedback");
+        setPhase("completionFeedback");
       }
       return;
     }
@@ -256,12 +270,12 @@ export default function NewGameBoard() {
 
     if (remainingHearts === 0) {
       setMistakeMessage("Incorrect match. You lost your last heart. Game over.");
-      setPhase("gameOver");
+      setPhase("gameOverFeedback");
       return;
     }
 
     setMistakeMessage("Incorrect match. You lost one heart.");
-    setPhase("mistake");
+    setPhase("mistakeFeedback");
   }
 
   function handleNeighborKeyDown(event, neighborIndex) {
@@ -313,14 +327,6 @@ export default function NewGameBoard() {
     void runRound(createRound(1));
   }
 
-  function handleDialogAction() {
-    if (phase === "correctFeedback") continueAfterCorrect();
-    else if (phase === "mistake") retryRound();
-    else if (phase === "roundComplete") startNextRound();
-    else if (phase === "levelComplete") startNextLevel();
-    else if (phase === "gameOver") restartGame();
-  }
-
   const levelRules = getLevelRules(level);
   const scorePerCorrect = levelRules.isFinal ? 100 : level;
   const phaseLabel = {
@@ -331,50 +337,38 @@ export default function NewGameBoard() {
     returning: "The center is resetting.",
     revealingNeighbors: "The neighboring triangles are revealing together.",
     matching: "Select only the neighbors that match.",
-    correctFeedback: "Correct match! Continue to find the remaining matches.",
-    mistake: "Mistake! Choose retry when you are ready.",
+    completionFeedback: "All matches found!",
+    mistakeFeedback: mistakeMessage,
+    mistake: mistakeMessage,
     roundComplete: `Level ${level}, round ${round} complete!`,
     levelComplete: `Level ${level} complete!`,
-    gameOver: "No hearts remaining. Game over.",
+    gameOverFeedback: "No hearts remaining. Game over.",
   }[phase];
   const nextLevel = level + 1;
   const nextLevelRules = getLevelRules(nextLevel);
   const nextLevelObjective = nextLevelRules.isFinal
     ? `Final level: memorize all six center colors, then find every matching neighbor. The number of matches changes each board. Earn 100 points per match; a wrong pick costs one heart.`
     : `Level ${nextLevel}: memorize ${nextLevelRules.colorCount} center colors, then find all ${nextLevelRules.matchCount} matching neighbors. Earn ${nextLevel} point${nextLevel === 1 ? "" : "s"} per match; a wrong pick costs one heart.`;
-  const dialog = {
-    correctFeedback: {
-      eyebrow: "Correct match",
-      title: "Nice match!",
-      message: `You earned ${scorePerCorrect} point${scorePerCorrect === 1 ? "" : "s"}. Continue matching the neighbors.`,
-      action: "Continue",
-    },
-    mistake: {
-      eyebrow: "Heart lost",
-      title: "Incorrect pick",
-      message: mistakeMessage,
-      action: "Retry round",
-    },
-    roundComplete: {
-      eyebrow: levelRules.isFinal ? "Board clear" : "Round clear",
-      title: levelRules.isFinal ? "Board complete!" : "Round complete!",
-      message: `You found all ${roundData.matchCount} matching neighbors.`,
-      action: levelRules.isFinal ? "Next board" : "Next round",
-    },
-    levelComplete: {
-      eyebrow: "Level up",
-      title: `Level ${nextLevel} unlocked!`,
-      message: nextLevelObjective,
-      action: `Start Level ${nextLevel}`,
-    },
-    gameOver: {
-      eyebrow: "Game over",
-      title: "Out of hearts",
-      message: mistakeMessage,
-      action: "Play again",
-    },
-  }[phase];
-  const isFailureDialog = phase === "mistake" || phase === "gameOver";
+
+  if (phase === "gameOver") {
+    return (
+      <SoloGameOverModal
+        gameMode="Hexagon"
+        gameTitle="The Hexagon"
+        isOverlay
+        leaderboardTable="hexagon_leaderboard"
+        mainMenuHref="/"
+        onMainMenu={onLeaveGame}
+        modeLabel="Solo game"
+        onPlayAgain={restartGame}
+        playerName=""
+        resultDescription="Your game is over. Your final score is below."
+        resultEyebrow="The Hexagon run complete"
+        score={score}
+        sharePath="/new-game/rules"
+      />
+    );
+  }
 
   return (
     <div className="grid h-full min-h-0 w-full grid-cols-1 grid-rows-[auto_minmax(0,1fr)_auto] items-stretch gap-2 md:grid-cols-[11rem_minmax(0,1fr)_11rem] md:grid-rows-1 md:gap-5 lg:grid-cols-[14rem_minmax(0,1fr)_14rem]">
@@ -691,54 +685,60 @@ export default function NewGameBoard() {
               Start
             </button>
           )}
+          {phase === "mistake" && (
+            <button
+              className="arcade-launch-button hex-start-button min-w-32 rounded-xl border-b-4 border-indigo-950 px-5 py-3 text-base font-black uppercase tracking-widest shadow-lg shadow-cyan-500/25 active:translate-y-1 active:border-b-0 md:w-full"
+              onClick={retryRound}
+              type="button"
+            >
+              Retry round
+            </button>
+          )}
+          {phase === "roundComplete" && (
+            <button
+              className="arcade-launch-button hex-start-button min-w-32 rounded-xl border-b-4 border-indigo-950 px-5 py-3 text-base font-black uppercase tracking-widest shadow-lg shadow-cyan-500/25 active:translate-y-1 active:border-b-0 md:w-full"
+              onClick={startNextRound}
+              type="button"
+            >
+              {levelRules.isFinal ? "Next board" : "Next round"}
+            </button>
+          )}
         </div>
       </div>
 
-      {dialog && (
+      {phase === "levelComplete" && (
         <div className="fixed inset-0 z-[70] grid place-items-center bg-slate-950/80 p-4 backdrop-blur-md">
           <section
             aria-labelledby="hexagon-feedback-title"
             aria-modal="true"
-            className={`max-h-[calc(100dvh-2rem)] w-full max-w-md overflow-y-auto rounded-3xl border-2 bg-slate-950 p-5 text-center shadow-2xl sm:p-7 ${
-              isFailureDialog
-                ? "border-rose-400/60 shadow-rose-950/40"
-                : "border-cyan-400/60 shadow-cyan-950/40"
-            }`}
+            className="max-h-[calc(100dvh-2rem)] w-full max-w-md overflow-y-auto rounded-3xl border-2 border-cyan-400/60 bg-slate-950 p-5 text-center shadow-2xl shadow-cyan-950/40 sm:p-7"
             role="dialog"
           >
-            <p
-              className={`text-xs font-black uppercase tracking-[0.22em] ${
-                isFailureDialog ? "text-rose-300" : "text-cyan-300"
-              }`}
-            >
-              {dialog.eyebrow}
+            <p className="text-xs font-black uppercase tracking-[0.22em] text-cyan-300">
+              Level up
             </p>
             <h2
               className="mt-2 text-3xl font-black tracking-tight text-white sm:text-4xl"
               id="hexagon-feedback-title"
             >
-              {dialog.title}
+              {`Level ${nextLevel} unlocked!`}
             </h2>
-            <p
-              className={`mt-4 text-sm leading-6 sm:text-base ${
-                isFailureDialog ? "text-rose-100" : "text-slate-200"
-              }`}
-              role={isFailureDialog ? "alert" : undefined}
-            >
-              {dialog.message}
+            <p className="mt-4 text-sm leading-6 text-slate-200 sm:text-base">
+              {nextLevelObjective}
             </p>
             <div className="mt-6 grid gap-3">
               <button
                 autoFocus
                 className="arcade-launch-button hex-start-button w-full rounded-xl border-b-4 border-indigo-950 px-5 py-3 text-base font-black uppercase tracking-widest shadow-lg shadow-cyan-500/25 active:border-b-0 active:translate-y-1"
-                onClick={handleDialogAction}
+                onClick={startNextLevel}
                 type="button"
               >
-                {dialog.action}
+                {`Start Level ${nextLevel}`}
               </button>
               <Link
                 className="rounded-xl border border-slate-700 bg-slate-900/90 px-5 py-3 text-sm font-bold text-slate-200 transition-colors hover:border-cyan-400 hover:text-white"
                 href="/new-game/rules"
+                onClick={onLeaveGame}
               >
                 Back to rules
               </Link>
