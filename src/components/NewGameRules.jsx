@@ -60,9 +60,9 @@ export default function NewGameRules() {
         <header className="flex items-center justify-between border-b border-white/10 pb-4">
           <Link
             className="text-sm font-semibold text-slate-400 transition-colors hover:text-cyan-300"
-            href="/new-game"
+            href="/"
           >
-            ← Back
+            ← Main menu
           </Link>
           <span className="rounded-full border border-cyan-400/20 bg-cyan-400/5 px-3 py-1 text-xs font-bold uppercase tracking-[0.2em] text-cyan-300">
             The Hexagon
@@ -150,7 +150,7 @@ export default function NewGameRules() {
         </section>
 
         <footer className="border-t border-white/10 pt-4 text-center text-xs text-slate-500">
-          Standalone game · Not connected to the main game menu
+          Five Hearts Games
         </footer>
       </div>
     </main>

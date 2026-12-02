@@ -27,7 +27,7 @@ export async function generateMetadata({ params }) {
 
   if (!details) {
     return {
-      title: "Game mode unavailable | Five Hearts",
+      title: "Game mode unavailable | Five Hearts Games",
       robots: { index: false, follow: false },
     };
   }
@@ -39,9 +39,9 @@ export async function generateMetadata({ params }) {
       "Bring your group together for a free shared-screen party trivia battle. Compete for points while protecting five hearts.",
   };
   const titles = {
-    solo: "Free Solo Trivia Challenge | Five Hearts",
-    duel: "Free Multiplayer Trivia Duel | Five Hearts",
-    battle: "Free Party Trivia Battle for Groups | Five Hearts",
+    solo: "Free Solo Trivia Challenge | Five Hearts Games",
+    duel: "Free Multiplayer Trivia Duel | Five Hearts Games",
+    battle: "Free Party Trivia Battle for Groups | Five Hearts Games",
   };
 
   return createPageMetadata({
