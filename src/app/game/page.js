@@ -8,7 +8,7 @@ export const metadata = createPageMetadata({
   description:
     "Choose Solo, Duel, or Battle for a free multiplayer trivia game. Gather friends around one screen and compete to protect five hearts.",
 });
-
+// comment 1
 const MODES = [
   {
     id: "solo",
