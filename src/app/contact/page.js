@@ -11,7 +11,7 @@ export const metadata = createPageMetadata({
 export default function ContactPage() {
   return (
     <PublisherPageLayout
-      intro="We welcome questions, feedback, and reports about the Five Hearts trivia game."
+      intro="We welcome questions, feedback, and reports about games from Five Hearts Games."
       title="Contact"
     >
       <section>

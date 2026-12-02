@@ -43,17 +43,18 @@ export const metadata = {
 
 export const viewport = {
   viewportFit: "cover",
+  themeColor: "#090A0F",
 };
 
 const structuredData = {
   "@context": "https://schema.org",
   "@type": "WebApplication",
   "@id": `${SITE_URL}/#application`,
-  name: "Five Hearts Trivia",
+  name: "Five Hearts Games",
   url: SITE_URL,
   image: `${SITE_URL}/og-image.png`,
   description: DEFAULT_SEO_DESCRIPTION,
-  genre: ["Party Game", "Trivia", "Multiplayer"],
+  genre: ["Browser Games", "Party Game", "Trivia", "Memory Game", "Multiplayer"],
   operatingSystem: "Any (Web Browser)",
   applicationCategory: "GameApplication",
   applicationSubCategory: "BrowserGame",

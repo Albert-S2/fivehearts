@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
   containsProfanity,
@@ -28,6 +30,16 @@ function getNameError(name) {
 }
 
 export default function SoloGameOverModal({
+  gameTitle = "Five Hearts Quiz",
+  gameMode = "Solo",
+  leaderboardTable = "leaderboard",
+  modeLabel = "Solo run",
+  resultEyebrow = "Solo run complete",
+  sharePath = "/game",
+  resultDescription,
+  mainMenuHref,
+  mainMenuLabel = "Main Menu",
+  isOverlay = false,
   playerName,
   score,
   questionsAsked,
@@ -55,7 +67,7 @@ export default function SoloGameOverModal({
     setScoreLoadError("");
 
     try {
-      const scores = await fetchTopScores(50);
+      const scores = await fetchTopScores(50, leaderboardTable);
       if (currentRequestId === requestId.current) setLeaderboard(scores);
       return scores;
     } catch (error) {
@@ -67,12 +79,12 @@ export default function SoloGameOverModal({
     } finally {
       if (currentRequestId === requestId.current) setIsLoadingScores(false);
     }
-  }, []);
+  }, [leaderboardTable]);
 
   useEffect(() => {
     const initialRequestId = ++requestId.current;
 
-    fetchTopScores(50)
+    fetchTopScores(50, leaderboardTable)
       .then((scores) => {
         if (initialRequestId === requestId.current) setLeaderboard(scores);
       })
@@ -89,7 +101,7 @@ export default function SoloGameOverModal({
     return () => {
       requestId.current += 1;
     };
-  }, []);
+  }, [leaderboardTable]);
 
   const lowestQualifyingScore = leaderboard.length >= 50
     ? Number(leaderboard[49].score)
@@ -99,15 +111,15 @@ export default function SoloGameOverModal({
   const nameError = getNameError(name);
 
   async function handleShareScore() {
-    const shareUrl = `${SITE_URL}/game`;
-    const shareText = `I scored ${Number(score).toLocaleString()} points in Five Hearts Quiz. Can you beat me?`;
+    const shareUrl = `${SITE_URL}${sharePath}`;
+    const shareText = `I scored ${Number(score).toLocaleString()} points in ${gameTitle}. Can you beat me?`;
     setShareStatus("");
     setShareError("");
 
     if (typeof navigator.share === "function") {
       try {
         await navigator.share({
-          title: "My Five Hearts score",
+          title: `My ${gameTitle} score`,
           text: shareText,
           url: shareUrl,
         });
@@ -127,7 +139,7 @@ export default function SoloGameOverModal({
       await navigator.clipboard.writeText(`${shareText} ${shareUrl}`);
       setShareStatus("Copied!");
     } catch (error) {
-      console.error("Unable to share or copy the solo score.", error);
+      console.error("Unable to share or copy the game score.", error);
       setShareError("Sharing and copying aren’t available here.");
     }
   }
@@ -140,7 +152,7 @@ export default function SoloGameOverModal({
     setSubmissionError("");
 
     try {
-      const record = await submitScore(name, score, "Solo");
+      const record = await submitScore(name, score, gameMode, leaderboardTable);
       setSavedRecord(record);
       setView("leaderboard");
       const updatedScores = await loadLeaderboard();
@@ -148,11 +160,27 @@ export default function SoloGameOverModal({
         setSubmissionError("Your score was saved, but the leaderboard could not be refreshed.");
       }
     } catch (error) {
-      console.error("Unable to submit the solo score.", error);
-      setSubmissionError(error.message || "Unable to submit your score.");
+      console.error(`Unable to submit the ${gameTitle} score.`, error);
+      setSubmissionError(error.message || `Unable to submit the ${gameTitle} score.`);
     } finally {
       setIsSubmitting(false);
     }
+  }
+
+  function renderMainMenuAction(className) {
+    if (mainMenuHref) {
+      return (
+        <Link className={className} href={mainMenuHref} onClick={onMainMenu}>
+          {mainMenuLabel}
+        </Link>
+      );
+    }
+
+    return (
+      <button className={className} onClick={onMainMenu} type="button">
+        {mainMenuLabel}
+      </button>
+    );
   }
 
   function renderLeaderboard() {
@@ -216,20 +244,24 @@ export default function SoloGameOverModal({
   }
 
   return (
-    <main className="arcade-shell arcade-end-screen arcade-game relative flex h-[100dvh] min-h-0 flex-col overflow-hidden bg-[#090A0F] px-4 pb-0 pt-4 text-white sm:px-8 sm:pt-6">
+    <main className={`arcade-shell arcade-end-screen arcade-game ${isOverlay ? "fixed inset-0 z-[100]" : "relative"} flex h-[100dvh] min-h-0 flex-col overflow-hidden bg-[#090A0F] px-4 pb-0 pt-4 text-white sm:px-8 sm:pt-6`}>
       <div aria-hidden="true" className="arcade-orb arcade-orb-cyan" />
       <div aria-hidden="true" className="arcade-orb arcade-orb-fuchsia" />
       <div aria-hidden="true" className="arcade-orb arcade-orb-violet" />
       <div className="relative z-10 mx-auto flex min-h-0 w-full max-w-4xl flex-1 flex-col">
         <header className="flex shrink-0 items-center justify-between border-b border-white/10 pb-4">
           <div className="flex min-w-0 flex-1 items-center gap-2 sm:gap-3">
-            <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-cyan-300 to-violet-500 text-lg font-black text-[#090A0F] shadow-lg shadow-cyan-500/20 sm:h-10 sm:w-10 sm:text-xl">
-              5
-            </span>
-            <span className="truncate text-sm font-black tracking-tight sm:text-lg">Five Hearts Quiz</span>
+            <Image
+              alt=""
+              className="h-9 w-9 shrink-0 rounded-xl sm:h-10 sm:w-10"
+              height={40}
+              src="/images/five-hearts-games-icon.svg"
+              width={40}
+            />
+            <span className="truncate text-sm font-black tracking-tight sm:text-lg">{gameTitle}</span>
           </div>
           <span className="ml-2 shrink-0 rounded-full border border-cyan-400/20 bg-cyan-400/5 px-2 py-1 text-[9px] font-bold uppercase tracking-[0.12em] text-cyan-300 sm:ml-3 sm:px-3 sm:text-xs sm:tracking-[0.2em]">
-            Solo run
+            {modeLabel}
           </span>
         </header>
 
@@ -245,7 +277,7 @@ export default function SoloGameOverModal({
               <p className="mt-2 text-sm leading-6 text-slate-400">
                 {savedRecord
                   ? `Score saved for ${savedRecord.player_name}.`
-                  : "Current Five Hearts Quiz high scores"}
+                  : `Current ${gameTitle} high scores`}
               </p>
             </div>
             {submissionError && (
@@ -262,13 +294,13 @@ export default function SoloGameOverModal({
             {view !== "name" && (
               <>
                 <p className="text-xs font-bold uppercase tracking-[0.35em] text-cyan-300">
-                  Solo run complete
+                  {resultEyebrow}
                 </p>
                 <h1 className="mt-2 bg-gradient-to-r from-cyan-400 via-fuchsia-400 to-violet-500 bg-clip-text text-3xl font-black tracking-tight text-transparent sm:mt-3 sm:text-5xl">
                   Game over
                 </h1>
                 <p className="solo-ending-description mt-2 max-w-xl text-xs leading-5 text-slate-400 sm:mt-3 sm:text-sm sm:leading-6">
-                  You answered {questionsAsked} questions. Here&apos;s your final score.
+                  {resultDescription || `You answered ${questionsAsked} questions. Here's your final score.`}
                 </p>
               </>
             )}
@@ -309,7 +341,7 @@ export default function SoloGameOverModal({
                 {shareError && (
                   <p className="mt-2 text-center text-[10px] leading-4 text-rose-300 sm:text-xs" role="alert">
                     {shareError}{" "}
-                    <a className="underline underline-offset-2" href={`${SITE_URL}/game`}>
+                    <a className="underline underline-offset-2" href={`${SITE_URL}${sharePath}`}>
                       Open the game link
                     </a>
                   </p>
@@ -423,13 +455,7 @@ export default function SoloGameOverModal({
 
         <footer className="grid shrink-0 gap-2 border-t border-white/10 pt-3 sm:gap-3 sm:pt-4">
           {view === "leaderboard" ? (
-            <button
-              className="arcade-launch-button w-full rounded-xl px-4 py-3 text-sm font-black"
-              onClick={onMainMenu}
-              type="button"
-            >
-              Main Menu
-            </button>
+            renderMainMenuAction("arcade-launch-button w-full rounded-xl px-4 py-3 text-sm font-black")
           ) : view === "name" ? (
             <div className="grid grid-cols-2 gap-2 sm:gap-3">
               <button
@@ -439,13 +465,7 @@ export default function SoloGameOverModal({
               >
                 Back
               </button>
-              <button
-                className="rounded-xl border border-slate-700 bg-slate-900/60 px-4 py-3 text-sm font-black text-slate-200 transition-colors hover:border-fuchsia-300 hover:text-white"
-                onClick={onMainMenu}
-                type="button"
-              >
-                Main Menu
-              </button>
+              {renderMainMenuAction("rounded-xl border border-slate-700 bg-slate-900/60 px-4 py-3 text-sm font-black text-slate-200 transition-colors hover:border-fuchsia-300 hover:text-white")}
             </div>
           ) : (
             <div className="grid grid-cols-2 gap-2 sm:gap-3">
@@ -457,13 +477,7 @@ export default function SoloGameOverModal({
               >
                 {isRestarting ? "Loading questions..." : "Play Again"}
               </button>
-              <button
-                className="rounded-xl border border-slate-700 bg-slate-900/60 px-4 py-3 text-sm font-black text-slate-200 transition-colors hover:border-fuchsia-300 hover:text-white"
-                onClick={onMainMenu}
-                type="button"
-              >
-                Main Menu
-              </button>
+              {renderMainMenuAction("rounded-xl border border-slate-700 bg-slate-900/60 px-4 py-3 text-sm font-black text-slate-200 transition-colors hover:border-fuchsia-300 hover:text-white")}
             </div>
           )}
           {restartError && view !== "leaderboard" && (

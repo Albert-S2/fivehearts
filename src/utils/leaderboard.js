@@ -85,14 +85,14 @@ export function sanitizePlayerName(playerName) {
   return sanitizedName;
 }
 
-export async function fetchTopScores(limit = 50) {
+export async function fetchTopScores(limit = 50, tableName = "leaderboard") {
   const parsedLimit = Number(limit);
   const safeLimit = Number.isFinite(parsedLimit)
     ? Math.min(MAX_LEADERBOARD_LIMIT, Math.max(1, Math.trunc(parsedLimit)))
     : MAX_LEADERBOARD_LIMIT;
   const client = getSupabaseClient();
   const { data, error } = await client
-    .from("leaderboard")
+    .from(tableName)
     .select("*")
     .order("score", { ascending: false })
     .order("created_at", { ascending: true })
@@ -103,7 +103,12 @@ export async function fetchTopScores(limit = 50) {
   return data || [];
 }
 
-export async function submitScore(playerName, score, gameMode = "Solo") {
+export async function submitScore(
+  playerName,
+  score,
+  gameMode = "Solo",
+  tableName = "leaderboard",
+) {
   const sanitizedName = sanitizePlayerName(playerName);
   const numericScore = Number(score);
 
@@ -117,7 +122,7 @@ export async function submitScore(playerName, score, gameMode = "Solo") {
       : "Solo";
   const client = getSupabaseClient();
   const { data, error } = await client
-    .from("leaderboard")
+    .from(tableName)
     .insert({
       player_name: sanitizedName,
       score: numericScore,
