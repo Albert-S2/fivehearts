@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
+import AdsterraBanner from "./AdsterraBanner";
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
   containsProfanity,
@@ -338,6 +339,15 @@ export default function SoloGameOverModal({
                 <p className="text-xs font-bold uppercase tracking-wider text-slate-400">
                   points
                 </p>
+                {view === "results" && (
+                  <div className="mt-4 flex justify-center">
+                    <AdsterraBanner
+                      breakpoint={640}
+                      desktopUnit="468x60"
+                      mobileUnit="320x50"
+                    />
+                  </div>
+                )}
                 {shareError && (
                   <p className="mt-2 text-center text-[10px] leading-4 text-rose-300 sm:text-xs" role="alert">
                     {shareError}{" "}

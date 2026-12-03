@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
+import AdsterraBanner from "./AdsterraBanner";
 
 const INFORMATION_LINKS = [
   { href: "/privacy-policy", label: "Privacy Policy" },
@@ -35,6 +36,13 @@ export default function PublisherPageLayout({ title, intro, children }) {
             {title}
           </h1>
           <p className="mt-4 text-sm leading-7 text-slate-300 sm:text-base">{intro}</p>
+          <div className="my-6 flex justify-center">
+            <AdsterraBanner
+              breakpoint={640}
+              desktopUnit="468x60"
+              mobileUnit="320x50"
+            />
+          </div>
           <div className="mt-8 space-y-8 text-sm leading-7 text-slate-300 sm:mt-10 sm:text-base">
             {children}
           </div>

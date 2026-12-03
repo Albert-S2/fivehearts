@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { Fragment, useEffect, useRef, useState } from "react";
 import HybridScienceCard, { TEAM_COLOR_CONFIG } from "./HybridScienceCard";
 import SoloGameOverModal from "./SoloGameOverModal";
+import AdsterraBanner from "./AdsterraBanner";
 import { fetchQuestionsForGame } from "../lib/questionService";
 
 const TEAM_COLORS = ["red", "blue", "green", "yellow", "purple"];
@@ -411,7 +412,69 @@ function VictoryScreen({ teams, onMainMenu, mode = "battle" }) {
   const survivors = teams.filter((team) => team.hearts > 0);
   const winner = [...(survivors.length ? survivors : teams)].sort((a, b) => b.points - a.points)[0];
   const winnerConfig = TEAM_COLOR_CONFIG[winner.color] || TEAM_COLOR_CONFIG.red;
-  return <main className="arcade-shell arcade-game relative flex h-[100dvh] flex-col overflow-x-hidden overflow-y-auto bg-[#090A0F] px-4 pb-28 pt-4 text-white sm:px-6 sm:pb-24 sm:pt-6"><div aria-hidden="true" className="arcade-orb arcade-orb-cyan" /><div aria-hidden="true" className="arcade-orb arcade-orb-fuchsia" /><div className="relative z-10 flex min-h-max flex-1 flex-col"><ExitGameButton className="self-start text-sm font-bold text-slate-400 hover:text-white" onConfirm={onMainMenu} /><section className="mx-auto flex w-full max-w-2xl flex-1 flex-col items-center justify-center text-center"><p className="text-xs font-black uppercase tracking-[0.35em] text-cyan-300">{gameName} complete</p><h1 className="mt-4 bg-gradient-to-r from-cyan-400 via-fuchsia-400 to-violet-500 bg-clip-text text-5xl font-black tracking-tight text-transparent sm:text-6xl">Victory!</h1><p className="mt-4 text-slate-300">{survivors.length === 1 ? `${winner.name} is the last team standing.` : "All scheduled rounds are complete."}</p><div className="team-textured-card mt-6 w-full rounded-3xl border border-cyan-400/30 bg-slate-900/80 p-4 shadow-2xl shadow-fuchsia-950/30 backdrop-blur-xl sm:mt-8 sm:p-6"><div className="mx-auto grid h-16 w-16 place-items-center rounded-3xl border-2 text-3xl font-black shadow-lg sm:h-20 sm:w-20 sm:text-4xl" style={{ background: `linear-gradient(145deg, ${winnerConfig.panel}, ${winnerConfig.value}dd)`, borderColor: winnerConfig.value }}>{winnerConfig.symbol}</div><p className="mt-4 text-xs font-black uppercase tracking-[0.3em] text-cyan-300 sm:mt-5">Winning team</p><h2 className="mt-2 text-2xl font-black text-white sm:text-3xl">{winner.name}</h2><p className="mt-4 text-4xl font-black text-cyan-300 sm:text-5xl">{winner.points}<span className="ml-2 text-base uppercase tracking-wider text-slate-400">points</span></p><div className="mt-4 flex justify-center"><Hearts count={winner.hearts} /></div></div><ExitGameButton className="arcade-launch-button mt-6 block rounded-xl px-8 py-4 font-black sm:mt-8" label="Go to main menu" onConfirm={onMainMenu} /></section></div></main>;
+  return (
+    <main className="arcade-shell arcade-game relative flex h-[100dvh] flex-col overflow-x-hidden overflow-y-auto bg-[#090A0F] px-4 pb-28 pt-4 text-white sm:px-6 sm:pb-24 sm:pt-6">
+      <div aria-hidden="true" className="arcade-orb arcade-orb-cyan" />
+      <div aria-hidden="true" className="arcade-orb arcade-orb-fuchsia" />
+      <div className="relative z-10 flex min-h-max flex-1 flex-col">
+        <ExitGameButton
+          className="self-start text-sm font-bold text-slate-400 hover:text-white"
+          onConfirm={onMainMenu}
+        />
+        <section className="mx-auto flex w-full max-w-2xl flex-1 flex-col items-center justify-center text-center">
+          <p className="text-xs font-black uppercase tracking-[0.35em] text-cyan-300">
+            {gameName} complete
+          </p>
+          <h1 className="mt-4 bg-gradient-to-r from-cyan-400 via-fuchsia-400 to-violet-500 bg-clip-text text-5xl font-black tracking-tight text-transparent sm:text-6xl">
+            Victory!
+          </h1>
+          <p className="mt-4 text-slate-300">
+            {survivors.length === 1
+              ? `${winner.name} is the last team standing.`
+              : "All scheduled rounds are complete."}
+          </p>
+          <div className="team-textured-card mt-6 w-full rounded-3xl border border-cyan-400/30 bg-slate-900/80 p-4 shadow-2xl shadow-fuchsia-950/30 backdrop-blur-xl sm:mt-8 sm:p-6">
+            <div
+              className="mx-auto grid h-16 w-16 place-items-center rounded-3xl border-2 text-3xl font-black shadow-lg sm:h-20 sm:w-20 sm:text-4xl"
+              style={{
+                background: `linear-gradient(145deg, ${winnerConfig.panel}, ${winnerConfig.value}dd)`,
+                borderColor: winnerConfig.value,
+              }}
+            >
+              {winnerConfig.symbol}
+            </div>
+            <p className="mt-4 text-xs font-black uppercase tracking-[0.3em] text-cyan-300 sm:mt-5">
+              Winning team
+            </p>
+            <h2 className="mt-2 text-2xl font-black text-white sm:text-3xl">
+              {winner.name}
+            </h2>
+            <p className="mt-4 text-4xl font-black text-cyan-300 sm:text-5xl">
+              {winner.points}
+              <span className="ml-2 text-base uppercase tracking-wider text-slate-400">
+                points
+              </span>
+            </p>
+            <div className="mt-4 flex justify-center">
+              <AdsterraBanner
+                breakpoint={640}
+                desktopUnit="468x60"
+                mobileUnit="320x50"
+              />
+            </div>
+            <div className="mt-4 flex justify-center">
+              <Hearts count={winner.hearts} />
+            </div>
+          </div>
+          <ExitGameButton
+            className="arcade-launch-button mt-6 block rounded-xl px-8 py-4 font-black sm:mt-8"
+            label="Go to main menu"
+            onConfirm={onMainMenu}
+          />
+        </section>
+      </div>
+    </main>
+  );
 }
 
 function BattleGame({
@@ -620,6 +683,15 @@ function BattleGame({
           ))}
         </div>
       </section>
+      {(game.mode === "solo" || game.mode === "battle") && (
+        <div className="fixed bottom-0 left-1/2 z-50 flex -translate-x-1/2 justify-center bg-[#090A0F]/95 pb-[env(safe-area-inset-bottom)] sm:static sm:mt-4 sm:translate-x-0 sm:bg-transparent sm:pb-0">
+          <AdsterraBanner
+            breakpoint={640}
+            desktopUnit="468x60"
+            mobileUnit="320x50"
+          />
+        </div>
+      )}
       {answerResult && (
         <div className={`fixed inset-0 z-[70] grid place-items-center p-4 backdrop-blur-sm sm:p-6 ${answerResult.isCorrect ? "bg-emerald-950/85" : "bg-rose-950/85"}`}>
           <section
