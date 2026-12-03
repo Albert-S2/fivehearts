@@ -285,6 +285,33 @@ input:focus-visible {
   box-shadow: 0 3px 0 rgb(31 41 55 / 0.05), 0 8px 20px rgb(31 41 55 / 0.05);
 }
 
+.adsterra-banner {
+  width: var(--ad-mobile-width);
+  height: var(--ad-mobile-height);
+  max-width: 100vw;
+}
+
+@media (min-width: 640px) {
+  .adsterra-banner--640 {
+    width: var(--ad-desktop-width);
+    height: var(--ad-desktop-height);
+  }
+}
+
+@media (min-width: 768px) {
+  .adsterra-banner--768 {
+    width: var(--ad-desktop-width);
+    height: var(--ad-desktop-height);
+  }
+}
+
+@media (min-width: 1024px) {
+  .adsterra-banner--1024 {
+    width: var(--ad-desktop-width);
+    height: var(--ad-desktop-height);
+  }
+}
+
 .arcade-shell {
   isolation: isolate;
 }
