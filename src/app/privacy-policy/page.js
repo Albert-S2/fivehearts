@@ -15,7 +15,7 @@ export default function PrivacyPolicyPage() {
       title="Privacy Policy"
     >
       <p className="text-xs font-semibold uppercase tracking-wide text-slate-400">
-        Last updated: November 19, 2026
+        Last updated: December 3, 2026
       </p>
 
       <section>
@@ -36,9 +36,9 @@ export default function PrivacyPolicyPage() {
       </section>
 
       <section>
-        <h2 className="text-xl font-black text-white sm:text-2xl">Cookies and Google advertising</h2>
+        <h2 className="text-xl font-black text-white sm:text-2xl">Cookies and advertising</h2>
         <p className="mt-3">
-          Google AdSense may display ads on this site. Google and its partners may use cookies or similar technologies to serve, measure, and personalize ads, subject to your settings and applicable law. These technologies may use information about your visits to this and other websites.
+          Google AdSense and Adsterra may display ads on this site. These providers and their partners may process technical information, such as your IP address and browser or device details, and use cookies or similar technologies to serve, measure, and personalize ads, subject to your settings and applicable law.
         </p>
         <p className="mt-3">
           You can review or change Google ad personalization settings at{" "}
@@ -60,7 +60,7 @@ export default function PrivacyPolicyPage() {
           <a className="font-bold text-cyan-200 underline underline-offset-4" href="mailto:fiveheartsgames@gmail.com">
             fiveheartsgames@gmail.com
           </a>
-          . You can also manage cookies through your browser settings and Google ad controls.
+          . You can also manage cookies through your browser settings and any ad controls offered by the providers.
         </p>
       </section>
 
