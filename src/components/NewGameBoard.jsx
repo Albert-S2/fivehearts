@@ -652,17 +652,24 @@ export default function NewGameBoard({ onLeaveGame }) {
           </span>
           <p
             aria-live="polite"
-            className="mt-2 text-base font-semibold leading-snug text-white"
+            className="mt-2 min-h-12 text-base font-semibold leading-snug text-white"
           >
             {phaseLabel}
           </p>
         </section>
         <div className="flex justify-center">
-          <AdsterraBanner
-            breakpoint={768}
-            desktopUnit="160x300"
-            mobileUnit="320x50"
-          />
+          {phase === "levelComplete" ? (
+            <div
+              aria-hidden="true"
+              className="h-[50px] w-[320px] shrink-0 md:h-[300px] md:w-[160px]"
+            />
+          ) : (
+            <AdsterraBanner
+              breakpoint={768}
+              desktopUnit="160x300"
+              mobileUnit="320x50"
+            />
+          )}
         </div>
         <section
           aria-label="Quick rules"
@@ -715,7 +722,7 @@ export default function NewGameBoard({ onLeaveGame }) {
       </div>
 
       {phase === "levelComplete" && (
-        <div className="fixed inset-0 z-[70] grid place-items-center bg-slate-950/80 p-4 backdrop-blur-md">
+        <div className="fixed inset-0 z-[70] grid place-items-center bg-slate-950/80 p-4 pb-20 backdrop-blur-md">
           <section
             aria-labelledby="hexagon-feedback-title"
             aria-modal="true"
@@ -752,6 +759,13 @@ export default function NewGameBoard({ onLeaveGame }) {
               </Link>
             </div>
           </section>
+          <div className="absolute inset-x-0 bottom-0 z-[71] flex justify-center bg-[#090A0F]/95 pb-[env(safe-area-inset-bottom)]">
+            <AdsterraBanner
+              breakpoint={640}
+              desktopUnit="468x60"
+              mobileUnit="320x50"
+            />
+          </div>
         </div>
       )}
     </div>
