@@ -1,5 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
+import AdsterraBanner from "../components/AdsterraBanner";
+import AdsterraNativeBanner from "../components/AdsterraNativeBanner";
 
 export default function Home() {
   return (
@@ -100,6 +102,13 @@ export default function Home() {
         <div aria-hidden="true" className="arcade-orb arcade-orb-cyan opacity-30" />
         <div aria-hidden="true" className="arcade-orb arcade-orb-fuchsia opacity-25" />
         <div className="relative z-10 mx-auto max-w-5xl">
+          <div className="-mx-4 mb-8 flex justify-center sm:mx-0">
+            <AdsterraBanner
+              breakpoint={1024}
+              desktopUnit="728x90"
+              mobileUnit="320x50"
+            />
+          </div>
           <header className="mx-auto max-w-3xl text-center">
             <p className="text-xs font-bold uppercase tracking-[0.35em] text-cyan-300">Welcome to Five Hearts Games</p>
             <h2 className="mt-3 bg-gradient-to-r from-cyan-400 via-fuchsia-400 to-violet-500 bg-clip-text text-3xl font-black tracking-tight text-transparent sm:text-5xl">
@@ -140,6 +149,10 @@ export default function Home() {
               </p>
             </article>
           </section>
+
+          <div className="my-10 flex justify-center">
+            <AdsterraNativeBanner />
+          </div>
 
           <section aria-labelledby="featured-games-title" className="mt-14 sm:mt-20">
             <header className="mx-auto max-w-3xl text-center">

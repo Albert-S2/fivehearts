@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import SoloGameOverModal from "./SoloGameOverModal";
+import AdsterraBanner from "./AdsterraBanner";
 
 const HEX_RADIUS = 64;
 const HEX_CENTERS = [
@@ -656,6 +657,13 @@ export default function NewGameBoard({ onLeaveGame }) {
             {phaseLabel}
           </p>
         </section>
+        <div className="flex justify-center">
+          <AdsterraBanner
+            breakpoint={768}
+            desktopUnit="160x300"
+            mobileUnit="320x50"
+          />
+        </div>
         <section
           aria-label="Quick rules"
           className="rounded-xl border border-slate-700/70 bg-slate-900/70 px-3 py-2"

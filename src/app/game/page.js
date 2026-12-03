@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import AdsterraBanner from "../../components/AdsterraBanner";
+import AdsterraSocialBar from "../../components/AdsterraSocialBar";
 import { createPageMetadata } from "../../lib/seo";
 
 export const metadata = createPageMetadata({
@@ -70,10 +71,10 @@ export default function GamePage() {
 
           <div className="mt-5 grid min-h-max grid-cols-1 gap-2 sm:mt-8 sm:grid-cols-3 sm:gap-4">
             {MODES.map((mode) => (
-              <Link
+              <a
                 className="group flex items-center gap-3 rounded-2xl border border-slate-700/60 bg-slate-900/80 p-3 text-left shadow-2xl backdrop-blur-xl transition-all duration-300 hover:scale-[1.01] hover:border-cyan-400/80 hover:shadow-cyan-950/40 active:scale-[0.99] sm:block sm:p-4 lg:p-6"
-                key={mode.id}
                 href={`/game/${mode.id}`}
+                key={mode.id}
               >
                 <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-cyan-300 via-fuchsia-400 to-violet-500 text-xl font-black text-[#090A0F] shadow-lg shadow-fuchsia-500/20 sm:h-12 sm:w-12 sm:rounded-2xl sm:text-2xl lg:h-14 lg:w-14 lg:text-3xl">
                   {mode.icon}
@@ -84,19 +85,24 @@ export default function GamePage() {
                   Choose {mode.name}
                   <span aria-hidden="true" className="transition-transform group-hover:translate-x-1">→</span>
                 </span>
-              </Link>
+              </a>
             ))}
           </div>
         </section>
 
-        <div className="flex justify-center py-4">
-          <AdsterraBanner />
+        <div className="flex justify-center py-4 max-lg:fixed max-lg:bottom-0 max-lg:left-1/2 max-lg:z-50 max-lg:-translate-x-1/2 max-lg:bg-[#090A0F]/95 max-lg:pb-[env(safe-area-inset-bottom)] max-lg:pt-0">
+          <AdsterraBanner
+            breakpoint={1024}
+            desktopUnit="728x90"
+            mobileUnit="320x50"
+          />
         </div>
 
         <footer className="shrink-0 border-t border-white/10 pt-4 text-center text-xs text-slate-500">
           Every mode uses the Five Hearts Quiz scoring and heart system.
         </footer>
       </div>
+      <AdsterraSocialBar />
     </main>
   );
 }
