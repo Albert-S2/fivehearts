@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
+import AdsterraBanner from "../../components/AdsterraBanner";
 import { createPageMetadata } from "../../lib/seo";
 
 export const metadata = createPageMetadata({
@@ -87,6 +88,10 @@ export default function GamePage() {
             ))}
           </div>
         </section>
+
+        <div className="flex justify-center py-4">
+          <AdsterraBanner />
+        </div>
 
         <footer className="shrink-0 border-t border-white/10 pt-4 text-center text-xs text-slate-500">
           Every mode uses the Five Hearts Quiz scoring and heart system.
