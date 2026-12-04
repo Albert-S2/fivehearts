@@ -40,15 +40,23 @@ export default function Home() {
 
             <div className="mt-7 grid w-full max-w-4xl gap-4 sm:grid-cols-2">
               <Link
-                className="group w-full rounded-2xl border border-slate-700/60 bg-slate-900/80 p-4 text-left shadow-2xl backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:border-cyan-400/80 hover:shadow-cyan-950/40 sm:p-6"
+                className="group w-full overflow-hidden rounded-2xl border border-slate-700/60 bg-slate-900/80 p-4 text-left shadow-2xl backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:border-cyan-400/80 hover:shadow-cyan-950/40 sm:p-6"
                 href="/new-game/rules"
               >
-                <div className="flex items-start justify-between gap-4">
-                  <span className="grid h-14 w-14 place-items-center rounded-2xl border border-cyan-300/30 bg-cyan-400/10 text-cyan-200 shadow-lg shadow-cyan-500/10">
-                    <svg aria-hidden="true" className="h-9 w-9" fill="none" viewBox="0 0 48 48">
-                      <path d="m24 3 18 10.5v21L24 45 6 34.5v-21L24 3Z" stroke="currentColor" strokeWidth="3" />
-                      <circle cx="24" cy="24" fill="currentColor" r="2.5" />
-                    </svg>
+                <div className="relative -mx-4 -mt-4 aspect-[826/768] overflow-hidden sm:-mx-6 sm:-mt-6">
+                  <Image
+                    alt="The Hexagon board with colorful matching triangles"
+                    className="object-cover transition-transform duration-500 group-hover:scale-105"
+                    fill
+                    sizes="(max-width: 640px) calc(100vw - 32px), (max-width: 1024px) 45vw, 400px"
+                    src="/images/hexagon-card-art.jpeg"
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-slate-950/10"
+                  />
+                  <span className="absolute bottom-3 left-3 rounded-full border border-cyan-200/30 bg-slate-950/75 px-3 py-1 text-xs font-bold uppercase tracking-wider text-cyan-200">
+                    Color &amp; memory
                   </span>
                 </div>
                 <h2 className="mt-4 text-2xl font-black text-white sm:mt-6 sm:text-3xl">The Hexagon</h2>
@@ -69,12 +77,23 @@ export default function Home() {
               </Link>
 
               <Link
-                className="group w-full rounded-2xl border border-slate-700/60 bg-slate-900/80 p-4 text-left shadow-2xl backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:border-cyan-400/80 hover:shadow-cyan-950/40 sm:p-6"
+                className="group w-full overflow-hidden rounded-2xl border border-slate-700/60 bg-slate-900/80 p-4 text-left shadow-2xl backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:border-cyan-400/80 hover:shadow-cyan-950/40 sm:p-6"
                 href="/game"
               >
-                <div className="flex items-start justify-between gap-4">
-                  <span className="grid h-14 w-14 place-items-center rounded-2xl bg-gradient-to-br from-cyan-300 via-fuchsia-400 to-violet-500 text-3xl font-black text-[#090A0F] shadow-lg shadow-fuchsia-500/20">
-                    5
+                <div className="relative -mx-4 -mt-4 aspect-[826/768] overflow-hidden sm:-mx-6 sm:-mt-6">
+                  <Image
+                    alt="Five Hearts Quiz artwork with an open book and question mark"
+                    className="object-cover transition-transform duration-500 group-hover:scale-105"
+                    fill
+                    sizes="(max-width: 640px) calc(100vw - 32px), (max-width: 1024px) 45vw, 400px"
+                    src="/images/five-hearts-quiz-card-art.jpeg"
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-slate-950/10"
+                  />
+                  <span className="absolute bottom-3 left-3 rounded-full border border-fuchsia-200/30 bg-slate-950/75 px-3 py-1 text-xs font-bold uppercase tracking-wider text-fuchsia-200">
+                    Trivia &amp; competition
                   </span>
                 </div>
                 <h2 className="mt-4 text-2xl font-black text-white sm:mt-6 sm:text-3xl">Five Hearts Quiz</h2>
