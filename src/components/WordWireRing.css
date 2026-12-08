@@ -1,0 +1,125 @@
+.wordwire-ring {
+  position: relative;
+  width: min(100%, 34rem);
+  aspect-ratio: 1;
+  margin-inline: auto;
+  isolation: isolate;
+}
+
+.wordwire-ring-track {
+  position: absolute;
+  inset: 7%;
+  border: 1px solid rgb(245 212 125 / 0.22);
+  border-radius: 50%;
+  box-shadow:
+    0 0 28px rgb(202 157 52 / 0.08),
+    inset 0 0 28px rgb(202 157 52 / 0.05);
+}
+
+.wordwire-ring-circle {
+  position: absolute;
+  z-index: 1;
+  width: clamp(2.75rem, 11vw, 3.5rem);
+  aspect-ratio: 1;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  perspective: 700px;
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+}
+
+.wordwire-ring-card {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 620ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.wordwire-ring-circle--revealed .wordwire-ring-card {
+  transform: rotateY(180deg);
+}
+
+.wordwire-ring-face {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border: 1px solid;
+  border-radius: 50%;
+  backface-visibility: hidden;
+}
+
+.wordwire-ring-front {
+  border-color: #f7dc91;
+  background:
+    radial-gradient(circle at 30% 23%, rgb(255 247 195 / 0.9), transparent 34%),
+    linear-gradient(140deg, #f8e29a 0%, #c99731 23%, #8b5e14 54%, #e1bb5c 78%, #fff0ae 100%);
+  box-shadow:
+    inset 1px 2px 4px rgb(255 250 220 / 0.75),
+    inset -3px -4px 7px rgb(67 42 5 / 0.58),
+    0 5px 12px rgb(0 0 0 / 0.4);
+}
+
+.wordwire-ring-back {
+  transform: rotateY(180deg);
+  border-color: #f0f5f9;
+  background:
+    radial-gradient(circle at 30% 23%, #fff 0%, transparent 36%),
+    linear-gradient(145deg, #f4f7fa 0%, #cbd6df 30%, #9baebe 62%, #e9eff4 100%);
+  box-shadow:
+    inset 1px 2px 4px rgb(255 255 255 / 0.95),
+    inset -3px -4px 7px rgb(46 61 76 / 0.32),
+    0 5px 12px rgb(0 0 0 / 0.4);
+  color: #101721;
+  font-family: var(--font-ui);
+  font-size: clamp(1.25rem, 4vw, 1.75rem);
+  font-weight: 900;
+  text-shadow:
+    0 1px 0 rgb(255 255 255 / 0.9),
+    0 -1px 0 rgb(12 20 30 / 0.45),
+    1px 2px 2px rgb(15 23 42 / 0.28);
+}
+
+.wordwire-ring-circle--active {
+  filter: drop-shadow(0 0 10px rgb(250 204 21 / 0.75));
+}
+
+.wordwire-ring-circle:focus-visible {
+  outline: 2px solid #67e8f9;
+  outline-offset: 4px;
+}
+
+.wordwire-ring-circle:disabled {
+  cursor: wait;
+}
+
+.wordwire-ring-clue {
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  left: 50%;
+  display: flex;
+  width: 62%;
+  min-height: 34%;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgb(103 232 249 / 0.26);
+  border-radius: 1.25rem;
+  background: linear-gradient(145deg, rgb(9 26 50 / 0.97), rgb(8 18 36 / 0.96));
+  box-shadow:
+    0 10px 24px rgb(0 0 0 / 0.32),
+    inset 0 1px rgb(255 255 255 / 0.06);
+  padding: 0.75rem;
+  text-align: center;
+  transform: translate(-50%, -50%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wordwire-ring-card {
+    transition-duration: 1ms;
+  }
+}
