@@ -107,7 +107,7 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  border: 1px solid rgb(103 232 249 / 0.26);
+  border: 1px solid rgb(220 181 92 / 0.32);
   border-radius: 1.25rem;
   background: linear-gradient(145deg, rgb(9 26 50 / 0.97), rgb(8 18 36 / 0.96));
   box-shadow:
@@ -116,6 +116,123 @@
   padding: 0.75rem;
   text-align: center;
   transform: translate(-50%, -50%);
+}
+
+.wordwire-shell .arcade-orb-cyan,
+.wordwire-shell .arcade-orb-fuchsia {
+  background: #b8872c;
+  opacity: 0.11;
+}
+
+.wordwire-header {
+  border-color: rgb(212 175 90 / 0.2);
+}
+
+.wordwire-home-link:hover {
+  color: #f0d48a;
+}
+
+.wordwire-brand {
+  border-color: rgb(220 181 92 / 0.34);
+  background: rgb(202 157 52 / 0.1);
+  color: #e8c66f;
+  text-shadow: 0 1px 2px rgb(46 28 3 / 0.9);
+}
+
+.wordwire-metal-text,
+.wordwire-preview-label,
+.wordwire-clue-title {
+  background-image: linear-gradient(
+    180deg,
+    #fff2bd 0%,
+    #e8c66f 24%,
+    #a86e17 52%,
+    #f6df98 75%,
+    #b77c22 100%
+  );
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 1px 0 rgb(255 242 189 / 0.42))
+    drop-shadow(0 -1px 0 rgb(69 43 7 / 0.65))
+    drop-shadow(0 3px 4px rgb(0 0 0 / 0.45));
+}
+
+.wordwire-preview-label {
+  letter-spacing: 0.35em;
+}
+
+.wordwire-clue-title {
+  letter-spacing: 0.2em;
+}
+
+.wordwire-clue-copy {
+  color: #f0dfb1;
+  text-shadow:
+    0 1px 0 rgb(255 244 206 / 0.28),
+    0 -1px 0 rgb(78 52 13 / 0.85),
+    0 2px 3px rgb(0 0 0 / 0.55);
+}
+
+.wordwire-ring-clue {
+  border-color: rgb(220 181 92 / 0.32);
+  box-shadow:
+    0 10px 24px rgb(0 0 0 / 0.32),
+    inset 0 1px rgb(255 241 194 / 0.08),
+    0 0 22px rgb(195 145 45 / 0.08);
+}
+
+.wordwire-play-page .wordwire-start-button,
+.wordwire-play-page .wordwire-start-button:hover {
+  border: 1px solid #f5df9e;
+  background:
+    radial-gradient(ellipse at 30% 0%, rgb(255 248 211 / 0.95), transparent 38%),
+    linear-gradient(155deg, #f8e6a8 0%, #d2a744 24%, #9a671b 58%, #e0b84f 82%, #fff0b5 100%) !important;
+  box-shadow:
+    inset 0 2px 3px rgb(255 250 220 / 0.76),
+    inset 0 -4px 5px rgb(70 43 6 / 0.55),
+    0 5px 0 #69430f,
+    0 10px 20px rgb(0 0 0 / 0.36),
+    0 0 22px rgb(202 157 52 / 0.15);
+  color: #2b1c08 !important;
+  text-shadow:
+    0 1px 0 rgb(255 245 206 / 0.75),
+    0 -1px 0 rgb(73 47 10 / 0.25);
+}
+
+.wordwire-start-button:hover {
+  filter: brightness(1.08);
+  transform: translateY(-2px);
+}
+
+.wordwire-start-button:active {
+  box-shadow:
+    inset 0 2px 5px rgb(70 43 6 / 0.42),
+    0 2px 0 #69430f,
+    0 5px 12px rgb(0 0 0 / 0.32);
+  transform: translateY(2px);
+}
+
+.wordwire-start-button:focus-visible,
+.wordwire-back-link:focus-visible {
+  outline: 2px solid #f2d47f;
+  outline-offset: 4px;
+}
+
+.wordwire-status {
+  color: #cbb98e;
+}
+
+.wordwire-back-link {
+  border-color: rgb(212 175 90 / 0.32);
+  background: linear-gradient(145deg, rgb(29 30 33 / 0.94), rgb(12 22 38 / 0.96));
+  color: #e4d3a9;
+}
+
+.wordwire-back-link:hover {
+  border-color: #e4be63;
+  color: #fff1c1;
+  box-shadow: 0 0 16px rgb(202 157 52 / 0.12);
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -119,10 +119,10 @@ export default function WordWireRing() {
           aria-label="Word clue"
           className="wordwire-ring-clue"
         >
-          <p className="text-[10px] font-black uppercase tracking-[0.2em] text-cyan-200 sm:text-xs">
+          <p className="wordwire-clue-title text-[10px] font-black uppercase tracking-[0.2em] text-cyan-200 sm:text-xs">
             Find the word
           </p>
-          <p className="mt-2 text-xs font-semibold leading-snug text-slate-100 sm:text-sm">
+          <p className="wordwire-clue-copy mt-2 text-xs font-semibold leading-snug text-slate-100 sm:text-sm">
             Clue will appear here
           </p>
         </section>
@@ -131,13 +131,13 @@ export default function WordWireRing() {
       <div className="mt-5 flex flex-col items-center gap-3">
         <button
           aria-pressed={isRunning}
-          className="arcade-launch-button min-w-36 rounded-xl px-8 py-3 text-sm font-black uppercase tracking-widest"
+          className="wordwire-start-button arcade-launch-button min-w-36 rounded-xl px-8 py-3 text-sm font-black uppercase tracking-widest"
           onClick={toggleSequence}
           type="button"
         >
           {isRunning ? "Stop" : activeIndex >= 0 && activeIndex < RING_LETTERS.length - 1 ? "Resume" : "Start"}
         </button>
-        <p className="text-center text-xs leading-5 text-slate-400" role="status">
+        <p className="wordwire-status text-center text-xs leading-5 text-slate-400" role="status">
           {statusText}
         </p>
       </div>
