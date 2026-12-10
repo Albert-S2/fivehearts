@@ -144,18 +144,19 @@
 .wordwire-clue-title {
   background-image: linear-gradient(
     180deg,
-    #fff2bd 0%,
-    #e8c66f 24%,
-    #a86e17 52%,
-    #f6df98 75%,
-    #b77c22 100%
+    #f8edc8 0%,
+    #f1dfa9 22%,
+    #dfc477 48%,
+    #f4e5b7 68%,
+    #e7d08e 84%,
+    #f3e2ac 100%
   );
   background-clip: text;
   color: transparent;
   -webkit-text-fill-color: transparent;
-  filter: drop-shadow(0 1px 0 rgb(255 242 189 / 0.42))
-    drop-shadow(0 -1px 0 rgb(69 43 7 / 0.65))
-    drop-shadow(0 3px 4px rgb(0 0 0 / 0.45));
+  filter: drop-shadow(0 1px 0 rgb(255 248 224 / 0.3))
+    drop-shadow(0 -1px 0 rgb(86 65 25 / 0.38))
+    drop-shadow(0 2px 3px rgb(0 0 0 / 0.3));
 }
 
 .wordwire-preview-label {
@@ -167,11 +168,11 @@
 }
 
 .wordwire-clue-copy {
-  color: #f0dfb1;
+  color: #f4e8c7;
   text-shadow:
-    0 1px 0 rgb(255 244 206 / 0.28),
-    0 -1px 0 rgb(78 52 13 / 0.85),
-    0 2px 3px rgb(0 0 0 / 0.55);
+    0 1px 0 rgb(255 248 224 / 0.22),
+    0 -1px 0 rgb(78 60 25 / 0.48),
+    0 1px 2px rgb(0 0 0 / 0.35);
 }
 
 .wordwire-ring-clue {
@@ -220,13 +221,13 @@
 }
 
 .wordwire-status {
-  color: #cbb98e;
+  color: #e2d3ac;
 }
 
 .wordwire-back-link {
   border-color: rgb(212 175 90 / 0.32);
   background: linear-gradient(145deg, rgb(29 30 33 / 0.94), rgb(12 22 38 / 0.96));
-  color: #e4d3a9;
+  color: #f0e2bd;
 }
 
 .wordwire-back-link:hover {
