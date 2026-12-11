@@ -103,10 +103,11 @@
   left: 50%;
   display: flex;
   width: 62%;
-  min-height: 34%;
+  min-height: 48%;
   flex-direction: column;
   align-items: center;
   justify-content: center;
+  gap: 0.1rem;
   border: 1px solid rgb(220 181 92 / 0.32);
   border-radius: 1.25rem;
   background: linear-gradient(145deg, rgb(9 26 50 / 0.97), rgb(8 18 36 / 0.96));
@@ -185,6 +186,8 @@
 
 .wordwire-play-page .wordwire-start-button,
 .wordwire-play-page .wordwire-start-button:hover {
+  min-height: 3.25rem;
+  margin-block: 0;
   border: 1px solid #f5df9e;
   background:
     radial-gradient(ellipse at 30% 0%, rgb(255 248 211 / 0.95), transparent 38%),
