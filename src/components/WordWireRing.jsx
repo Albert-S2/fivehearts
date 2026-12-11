@@ -125,22 +125,20 @@ export default function WordWireRing() {
           <p className="wordwire-clue-copy mt-2 text-xs font-semibold leading-snug text-slate-100 sm:text-sm">
             Clue will appear here
           </p>
+          <button
+            aria-pressed={isRunning}
+            className="wordwire-start-button arcade-launch-button min-w-36 rounded-xl px-8 py-3 text-sm font-black uppercase tracking-widest"
+            onClick={toggleSequence}
+            type="button"
+          >
+            {isRunning ? "Stop" : activeIndex >= 0 && activeIndex < RING_LETTERS.length - 1 ? "Resume" : "Start"}
+          </button>
         </section>
       </div>
 
-      <div className="mt-5 flex flex-col items-center gap-3">
-        <button
-          aria-pressed={isRunning}
-          className="wordwire-start-button arcade-launch-button min-w-36 rounded-xl px-8 py-3 text-sm font-black uppercase tracking-widest"
-          onClick={toggleSequence}
-          type="button"
-        >
-          {isRunning ? "Stop" : activeIndex >= 0 && activeIndex < RING_LETTERS.length - 1 ? "Resume" : "Start"}
-        </button>
-        <p className="wordwire-status text-center text-xs leading-5 text-slate-400" role="status">
-          {statusText}
-        </p>
-      </div>
+      <p className="wordwire-status mt-5 text-center text-xs leading-5" role="status">
+        {statusText}
+      </p>
     </div>
   );
 }
