@@ -1,4 +1,3 @@
-import Link from "next/link";
 import WordWireRing from "../../../components/WordWireRing";
 import "../../../components/WordWireRing.css";
 import { createPageMetadata } from "../../../lib/seo";
@@ -25,12 +24,6 @@ export default function WordWirePlayPage() {
         WordWire
       </h1>
       <WordWireRing />
-      <Link
-        className="wordwire-back-link mt-6 rounded-xl border border-slate-700 bg-slate-900/90 px-6 py-3 text-sm font-bold text-slate-200 transition-colors hover:border-cyan-400 hover:text-white"
-        href="/wordwire/rules"
-      >
-        Back to rules
-      </Link>
     </section>
   );
 }
