@@ -141,7 +141,6 @@
 }
 
 .wordwire-metal-text,
-.wordwire-preview-label,
 .wordwire-clue-title {
   background-image: linear-gradient(
     180deg,
@@ -158,10 +157,6 @@
   filter: drop-shadow(0 1px 0 rgb(255 248 224 / 0.3))
     drop-shadow(0 -1px 0 rgb(86 65 25 / 0.38))
     drop-shadow(0 2px 3px rgb(0 0 0 / 0.3));
-}
-
-.wordwire-preview-label {
-  letter-spacing: 0.35em;
 }
 
 .wordwire-clue-title {
