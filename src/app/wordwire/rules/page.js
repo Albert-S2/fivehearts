@@ -60,11 +60,6 @@ export default function WordWireRulesPage() {
         </li>
       </ol>
 
-      <p className="mt-6 max-w-2xl rounded-xl border border-amber-300/20 bg-amber-300/5 px-5 py-4 text-sm leading-6 text-amber-100/80">
-        The game is still being built. The preview currently shows the letter
-        reveal; selecting and submitting an answer is not available yet.
-      </p>
-
       <div className="mt-6 flex flex-wrap justify-center gap-3">
         <Link
           className="arcade-launch-button min-w-[14rem] rounded-xl px-6 py-3 text-sm font-black"
